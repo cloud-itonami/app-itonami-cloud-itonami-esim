@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-esim
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.esimprovisioning.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-esim")
+  (:iri-base "https://itonami.cloud/ns/esim-provisioning#")
+
+  (class :esim-provisioning/EsimProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:esim-provisioning/DomainGovernedArtifact])
+    (:primary-key :esim-provisioning/profileId)
+    (:required [:esim-provisioning/profileId :esim-provisioning/iccid :esim-provisioning/operatorName :esim-provisioning/lifecycleState :esim-provisioning/downloadUrl :esim-provisioning/activationCode :esim-provisioning/eid :esim-provisioning/operationId])
+    (:invariant "An advisor must never emit a governor verdict; it may only produce advisory output that the governor consumes.")
+    (:meaning "Intake and advisory phase — normalises records, validates structural existence of EID and ICCID check digits, and drafts a provisioning summ"))
+
+  (class :esim-provisioning/EuiccDevice
+    (:extends [:kotoba/Resource])
+    (:implements [:esim-provisioning/DomainGovernedArtifact])
+    (:primary-key :esim-provisioning/eid)
+    (:required [:esim-provisioning/eid :esim-provisioning/deviceManufacturer :esim-provisioning/deviceModel :esim-provisioning/registrationStatus :esim-provisioning/supportedProfiles :esim-provisioning/activeProfileCount :esim-provisioning/registeredAt :esim-provisioning/operationId :esim-provisioning/eventId])
+    (:invariant "A governor verdict of reject or hold must prevent the pipeline from reaching the commit phase; only approve or request-approval may proceed.")
+    (:meaning "Governance phase — enforces profile reachability rules, lifecycle transition validity, and approval gates before any commit is allowed."))
+
+  (class :esim-provisioning/ProvisioningOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:esim-provisioning/DomainGovernedArtifact])
+    (:primary-key :esim-provisioning/operationId)
+    (:required [:esim-provisioning/operationId :esim-provisioning/operationType :esim-provisioning/currentPhase :esim-provisioning/governorVerdict :esim-provisioning/requiresApproval :esim-provisioning/startedAt :esim-provisioning/completedAt])
+    (:invariant "Phases are strictly ordered; no phase may be skipped and no operation may re-enter a prior phase without explicit re-intake.")
+    (:meaning "StateGraph phase enumeration — defines the ordered phases (intake, advise, govern, decide, commit, hold) that every provisioning operation t"))
+
+  (class :esim-provisioning/SmDsEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:esim-provisioning/DomainGovernedArtifact])
+    (:primary-key :esim-provisioning/eventId)
+    (:required [:esim-provisioning/eventId :esim-provisioning/targetEid :esim-provisioning/eventUrl :esim-provisioning/eventStatus :esim-provisioning/registeredAt :esim-provisioning/expiresAt])
+    (:invariant "A device may not exceed its supportedProfiles capacity; the registry rejects any registration that would violate this bound.")
+    (:meaning "Authoritative registry of eUICC devices and their profile inventory, serving as the single source of truth for device existence and profile"))
+
+  (class :esim-provisioning/OwnershipTransfer
+    (:extends [:kotoba/Resource])
+    (:implements [:esim-provisioning/DomainGovernedArtifact])
+    (:primary-key :esim-provisioning/transferId)
+    (:required [:esim-provisioning/transferId :esim-provisioning/sourceSubject :esim-provisioning/targetSubject :esim-provisioning/transferStatus :esim-provisioning/verificationMethod :esim-provisioning/initiatedAt :esim-provisioning/completedAt])
+    (:invariant "Ledger entries are append-only; no entry may be modified or deleted after being written.")
+    (:meaning "Append-only audit ledger backend — stores immutable ledger entries and provides the next seam for Datomic or kotoba-server persistence."))
+
+  (class :esim-provisioning/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:esim-provisioning/DomainGovernedArtifact])
+    (:primary-key :esim-provisioning/entryId)
+    (:required [:esim-provisioning/entryId :esim-provisioning/operationId :esim-provisioning/phase :esim-provisioning/actorIdentity :esim-provisioning/decision :esim-provisioning/recordedAt])
+    (:invariant "All outbound HTTP requests must include operation-level idempotency keys to prevent duplicate provisioning actions.")
+    (:meaning "HTTP transport layer — handles SM-DP+ and SM-DS protocol interactions for profile download and event registration."))
+
+  (relation :esim-provisioning/deviceHasProfile
+    (:from :esim-provisioning/EuiccDevice)
+    (:to :esim-provisioning/EsimProfile)
+    (:foreign-key :esim-provisioning/eid))
+
+  (relation :esim-provisioning/operationTargetsProfile
+    (:from :esim-provisioning/ProvisioningOperation)
+    (:to :esim-provisioning/EsimProfile)
+    (:foreign-key :esim-provisioning/operationId))
+
+  (relation :esim-provisioning/operationTargetsDevice
+    (:from :esim-provisioning/ProvisioningOperation)
+    (:to :esim-provisioning/EuiccDevice)
+    (:foreign-key :esim-provisioning/operationId))
+
+  (relation :esim-provisioning/smDsEventTargetsDevice
+    (:from :esim-provisioning/SmDsEvent)
+    (:to :esim-provisioning/EuiccDevice)
+    (:foreign-key :esim-provisioning/eventId))
+
+  (relation :esim-provisioning/operationHasLedgerEntry
+    (:from :esim-provisioning/ProvisioningOperation)
+    (:to :esim-provisioning/AuditLedgerEntry)
+    (:foreign-key :esim-provisioning/operationId))
+
+  (action :esim-provisioning/register-euicc-device
+    (:target :esim-provisioning/EuiccDevice)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new eUICC device by validating its EID structure and recording it in the provisioning registry."))
+
+  (action :esim-provisioning/download-esim-profile
+    (:target :esim-provisioning/EsimProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a profile download operation by validating ICCID check digit and SM-DP+ URL reachability."))
+
+  (action :esim-provisioning/transition-profile-lifecycle
+    (:target :esim-provisioning/EsimProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute a governed lifecycle transition (enable, disable, delete) after governor approval of reachability."))
+
+  (action :esim-provisioning/register-sm-ds-event
+    (:target :esim-provisioning/SmDsEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a Discovery Service event targeting a specific eUICC device for deferred profile download."))
+
+  (action :esim-provisioning/initiate-ownership-transfer
+    (:target :esim-provisioning/OwnershipTransfer)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Begin a subject-level ownership transfer between two verified parties with identity verification."))
+
+  (action :esim-provisioning/append-audit-ledger-entry
+    (:target :esim-provisioning/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable entry to the append-only audit ledger recording a pipeline phase transition."))
+
+)

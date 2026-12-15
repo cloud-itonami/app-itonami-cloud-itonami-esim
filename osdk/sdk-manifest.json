@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-esim-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiEsim",
+  "ontologySha256": "037c813478adcdcbdc7d7e7b418fe086d3ee5597433dcfffac9f5463e2da9347",
+  "ontologyMetadataSha256": "0a3c5144766ed4439874284e1ca97235efc88fc27ae04a1f0b0b17857e71b339",
+  "sdkTreeSha256": "5d974a85301166764655fd0fafaf56f35330ddf74e61bb8af3d9f90e704dfbef",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "bb88755c8837763899b13230f552ed8ccb36cc3c5f2a4d67c9efb7c93b135d6f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "22e8e5cf0ff60b43d09abeeb4bc0f9fe10ccb78d6c831097f938211c8ff08d25"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "98445d7b9e14c15a71dcba31d27e952cf13970f7d320fb5bf0a33bba78368380"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditLedgerEntry.ts",
+      "sha256": "78f10352a402b33badde5117add46dc6dc3f53c9fa89e9727b492a653d4b4872"
+    },
+    {
+      "path": "sdk/ontology/actions/downloadEsimProfile.ts",
+      "sha256": "533672ae554f827ab290f3855c93c17b7e67ed436fd56928d45de5133bfe2eaa"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateOwnershipTransfer.ts",
+      "sha256": "f17b138a0b1af674fb21fb52b8e76f04a166e3a104ce7da1ac41a7af5a2fd380"
+    },
+    {
+      "path": "sdk/ontology/actions/registerEuiccDevice.ts",
+      "sha256": "f579eb2e2c3370d5d6619d526307033fb45fcb0c8ac5cceb5e7390a610d16ed5"
+    },
+    {
+      "path": "sdk/ontology/actions/registerSmDsEvent.ts",
+      "sha256": "b33de6717165083c8667abd3795291e32f6075385c45b9ee31c71019b39c4c25"
+    },
+    {
+      "path": "sdk/ontology/actions/transitionProfileLifecycle.ts",
+      "sha256": "f7bfe2ed0cadee8be029fea4ffb0a253db9d7539fc50d78b523635ea2c24a75f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "115874c82ee769467668006fdd2a7011fbada01994a082b882479c91787c4b82"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8419acb676f40b440175ae79da6cedaa8db946c0d5f9d71f6beac1bb4ef65b41"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "b2b2c05a9fdfc38e52875686e7d966b1e6d1f1b5222345b90fd0739587b7fbbb"
+    },
+    {
+      "path": "sdk/ontology/objects/EsimProfile.ts",
+      "sha256": "02aab08a7c162f70c2b97a7403612a71ac8739db450ced18d8ad2793bec8c80d"
+    },
+    {
+      "path": "sdk/ontology/objects/EuiccDevice.ts",
+      "sha256": "614880848fdd5c753c94dcd8358b3fdecdf7abbdd5821c2f9b64704908798f96"
+    },
+    {
+      "path": "sdk/ontology/objects/OwnershipTransfer.ts",
+      "sha256": "7fc6defc5b046df63749fdfed06c6ae2f462b206715d0ef8436ee49a7cf9ca1f"
+    },
+    {
+      "path": "sdk/ontology/objects/ProvisioningOperation.ts",
+      "sha256": "f061c7d72c9a260b98a205b6bc1146b6e6d4589c8c60c1274b04916f83109a09"
+    },
+    {
+      "path": "sdk/ontology/objects/SmDsEvent.ts",
+      "sha256": "980af84af0f47db389c362370324ce5438e6a4ae3137326c054f44bee42c989d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
