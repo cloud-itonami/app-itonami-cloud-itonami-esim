@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EsimProfile } from './EsimProfile.js';
-import type { EuiccDevice } from './EuiccDevice.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { EsimSchemeEntry } from './EsimSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,47 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProvisioningOperation {
+export namespace EsimReceipt {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentPhase'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorVerdict'
-    | 'operationId'
-    | 'operationType'
-    | 'requiresApproval'
-    | 'startedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
-    readonly targetedOperations: EsimProfile.ObjectSet;
-    readonly targetedOperationsViaOperationTargetsDevice: EuiccDevice.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<EsimSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CurrentPhase'
-     */
-    readonly currentPhase: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,33 +70,39 @@ export namespace ProvisioningOperation {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorVerdict'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorVerdict: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'ReceiptId'
      */
-    readonly operationId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OperationType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operationType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresApproval'
+     *   display name: 'RootCid'
      */
-    readonly requiresApproval: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'SchemeEntryId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,38 +115,44 @@ export namespace ProvisioningOperation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProvisioningOperation, ProvisioningOperation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<EsimReceipt, EsimReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProvisioningOperation.Props = keyof ProvisioningOperation.Props,
-  > = $Osdk.Instance<ProvisioningOperation, OPTIONS, K>;
+    K extends keyof EsimReceipt.Props = keyof EsimReceipt.Props,
+  > = $Osdk.Instance<EsimReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProvisioningOperation.Props = keyof ProvisioningOperation.Props,
+    K extends keyof EsimReceipt.Props = keyof EsimReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProvisioningOperation extends $ObjectTypeDefinition {
+export interface EsimReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProvisioningOperation';
-  primaryKeyApiName: 'operationId';
+  apiName: 'EsimReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProvisioningOperation.ObjectSet;
-    props: ProvisioningOperation.Props;
-    linksType: ProvisioningOperation.Links;
-    strictProps: ProvisioningOperation.StrictProps;
-    requiredProps: 'operationId';
-    apiName: 'ProvisioningOperation';
-    description: 'A single provisioning operation tracked through the StateGraph pipeline from intake to commit or hold.';
-    displayName: 'Provisioning Operation';
+    objectSet: EsimReceipt.ObjectSet;
+    props: EsimReceipt.Props;
+    linksType: EsimReceipt.Links;
+    strictProps: EsimReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'EsimReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ESIM.';
+    displayName: 'ESIM Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,38 +160,30 @@ export interface ProvisioningOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      targetedOperations: $ObjectMetadata.Link<EsimProfile, true>;
-      targetedOperationsViaOperationTargetsDevice: $ObjectMetadata.Link<EuiccDevice, true>;
+      schemeEntry: $ObjectMetadata.Link<EsimSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operationId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CurrentPhase'
-       */
-      currentPhase: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,33 +205,39 @@ export interface ProvisioningOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorVerdict'
+       *   display name: 'OntologyVerificationState'
        */
-      governorVerdict: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'ReceiptId'
        */
-      operationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationType'
+       *   display name: 'RepositoryAnchorId'
        */
-      operationType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresApproval'
+       *   display name: 'RootCid'
        */
-      requiresApproval: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'SchemeEntryId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,22 +250,28 @@ export interface ProvisioningOperation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ProvisioningOperation';
+    rid: 'ri.EsimReceipt';
     status: 'ACTIVE';
-    titleProperty: 'operationId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProvisioningOperation = {
+export const EsimReceipt = {
   type: 'object',
-  apiName: 'ProvisioningOperation',
+  apiName: 'EsimReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operationId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProvisioningOperation',
+    rid: 'ri.EsimReceipt',
   },
-} satisfies ProvisioningOperation & { internalDoNotUseMetadata: { rid: string } } as ProvisioningOperation;
+} satisfies EsimReceipt & { internalDoNotUseMetadata: { rid: string } } as EsimReceipt;

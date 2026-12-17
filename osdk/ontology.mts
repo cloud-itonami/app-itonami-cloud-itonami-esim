@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,332 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-esim under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objEsimProfile = defineObject({
-  apiName: "EsimProfile",
-  displayName: "eSIM Profile",
-  pluralDisplayName: "eSIM Profiles",
-  description: "A single eSIM profile record representing a downloadable operator profile with lifecycle state tracking.",
-  primaryKeyPropertyApiName: "profileId",
-  titlePropertyApiName: "profileId",
+export const objEsimSchemeEntry = defineObject({
+  apiName: "EsimSchemeEntry",
+  displayName: "ESIM Scheme Entry",
+  pluralDisplayName: "ESIM Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ESIM).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    profileId: str(),
-    iccid: str(),
-    operatorName: str(),
-    lifecycleState: str(),
-    downloadUrl: str(),
-    activationCode: str(),
-    eid: str(),
-    operationId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objEuiccDevice = defineObject({
-  apiName: "EuiccDevice",
-  displayName: "eUICC Device",
-  pluralDisplayName: "eUICC Devices",
-  description: "An embedded Universal Integrated Circuit Card device capable of receiving and managing eSIM profiles.",
-  primaryKeyPropertyApiName: "eid",
-  titlePropertyApiName: "eid",
+export const objEsimConceptNode = defineObject({
+  apiName: "EsimConceptNode",
+  displayName: "ESIM Concept Node",
+  pluralDisplayName: "ESIM Concept Nodes",
+  description: "Deterministic classification node implementing oac.ContentAddressedArtifact.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    eid: str(),
-    deviceManufacturer: str(),
-    deviceModel: str(),
-    registrationStatus: str(),
-    supportedProfiles: int(),
-    activeProfileCount: int(),
-    registeredAt: ts(),
-    operationId: str(),
-    eventId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objProvisioningOperation = defineObject({
-  apiName: "ProvisioningOperation",
-  displayName: "Provisioning Operation",
-  pluralDisplayName: "Provisioning Operations",
-  description: "A single provisioning operation tracked through the StateGraph pipeline from intake to commit or hold.",
-  primaryKeyPropertyApiName: "operationId",
-  titlePropertyApiName: "operationId",
+export const objEsimCrosswalkEdge = defineObject({
+  apiName: "EsimCrosswalkEdge",
+  displayName: "ESIM Crosswalk Edge",
+  pluralDisplayName: "ESIM Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting ESIM concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    operationId: str(),
-    operationType: str(),
-    currentPhase: str(),
-    governorVerdict: str(),
-    requiresApproval: bool(),
-    startedAt: ts(),
-    completedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objSmDsEvent = defineObject({
-  apiName: "SmDsEvent",
-  displayName: "SM-DS Event",
-  pluralDisplayName: "SM-DS Events",
-  description: "A Discovery Service event registered for triggering eSIM profile download on a target device.",
-  primaryKeyPropertyApiName: "eventId",
-  titlePropertyApiName: "eventId",
+export const objEsimReceipt = defineObject({
+  apiName: "EsimReceipt",
+  displayName: "ESIM Yataverse Receipt",
+  pluralDisplayName: "ESIM Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for ESIM.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    eventId: str(),
-    targetEid: str(),
-    eventUrl: str(),
-    eventStatus: str(),
-    registeredAt: ts(),
-    expiresAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objOwnershipTransfer = defineObject({
-  apiName: "OwnershipTransfer",
-  displayName: "Ownership Transfer",
-  pluralDisplayName: "Ownership Transfers",
-  description: "A subject-level ownership transfer record for moving eSIM profile entitlements between parties.",
-  primaryKeyPropertyApiName: "transferId",
-  titlePropertyApiName: "transferId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    transferId: str(),
-    sourceSubject: str(),
-    targetSubject: str(),
-    transferStatus: str(),
-    verificationMethod: str(),
-    initiatedAt: ts(),
-    completedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objAuditLedgerEntry = defineObject({
-  apiName: "AuditLedgerEntry",
-  displayName: "Audit Ledger Entry",
-  pluralDisplayName: "Audit Ledger Entrys",
-  description: "An append-only audit record capturing state transitions and decisions in the provisioning pipeline.",
-  primaryKeyPropertyApiName: "entryId",
-  titlePropertyApiName: "entryId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entryId: str(),
-    operationId: str(),
-    phase: str(),
-    actorIdentity: str(),
-    decision: str(),
-    recordedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkDeviceHasProfile = defineLink({
-  apiName: "deviceHasProfile",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objEuiccDevice,
+    object: objEsimSchemeEntry,
     metadata: {
-      apiName: "profiles",
-      displayName: "profiles",
-      pluralDisplayName: "profiles",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objEsimProfile,
+    object: objEsimConceptNode,
     metadata: {
-      apiName: "hostDevice",
-      displayName: "hostDevice",
-      pluralDisplayName: "hostDevice",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "eid",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkOperationTargetsProfile = defineLink({
-  apiName: "operationTargetsProfile",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objProvisioningOperation,
+    object: objEsimConceptNode,
     metadata: {
-      apiName: "targetedOperations",
-      displayName: "targetedOperations",
-      pluralDisplayName: "targetedOperations",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objEsimProfile,
+    object: objEsimCrosswalkEdge,
     metadata: {
-      apiName: "sourceOperation",
-      displayName: "sourceOperation",
-      pluralDisplayName: "sourceOperation",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "operationId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkOperationTargetsDevice = defineLink({
-  apiName: "operationTargetsDevice",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objProvisioningOperation,
+    object: objEsimSchemeEntry,
     metadata: {
-      apiName: "targetedOperationsViaOperationTargetsDevice",
-      displayName: "targetedOperationsViaOperationTargetsDevice",
-      pluralDisplayName: "targetedOperationsViaOperationTargetsDevice",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objEuiccDevice,
+    object: objEsimReceipt,
     metadata: {
-      apiName: "sourceOperation",
-      displayName: "sourceOperation",
-      pluralDisplayName: "sourceOperation",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "operationId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkSmDsEventTargetsDevice = defineLink({
-  apiName: "smDsEventTargetsDevice",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "esimToRepositoryAnchor",
   one: {
-    object: objSmDsEvent,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "targetedEvents",
-      displayName: "targetedEvents",
-      pluralDisplayName: "targetedEvents",
+      apiName: "esimGovernedRecords",
+      displayName: "esimGovernedRecords",
+      pluralDisplayName: "esimGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objEuiccDevice,
+    object: objEsimSchemeEntry,
     metadata: {
-      apiName: "sourceEvent",
-      displayName: "sourceEvent",
-      pluralDisplayName: "sourceEvent",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "eventId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkOperationHasLedgerEntry = defineLink({
-  apiName: "operationHasLedgerEntry",
+export const linkToCanonicalParent = defineLink({
+  apiName: "esimToCanonicalParent",
   one: {
-    object: objProvisioningOperation,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "ledgerEntries",
-      displayName: "ledgerEntries",
-      pluralDisplayName: "ledgerEntries",
+      apiName: "esimSchemeItems",
+      displayName: "esimSchemeItems",
+      pluralDisplayName: "esimSchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAuditLedgerEntry,
+    object: objEsimSchemeEntry,
     metadata: {
-      apiName: "sourceOperation",
-      displayName: "sourceOperation",
-      pluralDisplayName: "sourceOperation",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "operationId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionRegisterEuiccDevice = defineCreateObjectAction({
-  objectType: objEuiccDevice,
-  apiName: "register-euicc-device",
-  displayName: "Register eUICC Device",
-  description: "Register a new eUICC device by validating its EID structure and recording it in the provisioning registry.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objEsimSchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm ESIM scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    eid: reqStr(),
-    deviceManufacturer: reqStr(),
-    deviceModel: reqStr(),
-    registrationStatus: reqStr(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -365,17 +363,17 @@ export const actionRegisterEuiccDevice = defineCreateObjectAction({
   },
 });
 
-export const actionDownloadEsimProfile = defineCreateObjectAction({
-  objectType: objEsimProfile,
-  apiName: "download-esim-profile",
-  displayName: "Download eSIM Profile",
-  description: "Initiate a profile download operation by validating ICCID check digit and SM-DP+ URL reachability.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objEsimConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a ESIM concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    profileId: reqStr(),
-    iccid: reqStr(),
-    operatorName: reqStr(),
-    lifecycleState: reqStr(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -384,74 +382,17 @@ export const actionDownloadEsimProfile = defineCreateObjectAction({
   },
 });
 
-export const actionTransitionProfileLifecycle = defineCreateObjectAction({
-  objectType: objEsimProfile,
-  apiName: "transition-profile-lifecycle",
-  displayName: "Transition Profile Lifecycle",
-  description: "Execute a governed lifecycle transition (enable, disable, delete) after governor approval of reachability.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objEsimCrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from ESIM.",
   status: "active",
   parameterConfiguration: {
-    profileId: reqStr(),
-    iccid: reqStr(),
-    operatorName: reqStr(),
-    lifecycleState: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterSmDsEvent = defineCreateObjectAction({
-  objectType: objSmDsEvent,
-  apiName: "register-sm-ds-event",
-  displayName: "Register SM-DS Event",
-  description: "Register a Discovery Service event targeting a specific eUICC device for deferred profile download.",
-  status: "active",
-  parameterConfiguration: {
-    eventId: reqStr(),
-    targetEid: reqStr(),
-    eventUrl: reqStr(),
-    eventStatus: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionInitiateOwnershipTransfer = defineCreateObjectAction({
-  objectType: objOwnershipTransfer,
-  apiName: "initiate-ownership-transfer",
-  displayName: "Initiate Ownership Transfer",
-  description: "Begin a subject-level ownership transfer between two verified parties with identity verification.",
-  status: "active",
-  parameterConfiguration: {
-    transferId: reqStr(),
-    sourceSubject: reqStr(),
-    targetSubject: reqStr(),
-    transferStatus: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAppendAuditLedgerEntry = defineCreateObjectAction({
-  objectType: objAuditLedgerEntry,
-  apiName: "append-audit-ledger-entry",
-  displayName: "Append Audit Ledger Entry",
-  description: "Append an immutable entry to the append-only audit ledger recording a pipeline phase transition.",
-  status: "active",
-  parameterConfiguration: {
-    entryId: reqStr(),
-    operationId: reqStr(),
-    phase: reqStr(),
-    actorIdentity: reqStr(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

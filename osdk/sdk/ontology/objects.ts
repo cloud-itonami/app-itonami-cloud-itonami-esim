@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { EsimProfile } from './objects/EsimProfile.js';
-export { EuiccDevice } from './objects/EuiccDevice.js';
-export { OwnershipTransfer } from './objects/OwnershipTransfer.js';
-export { ProvisioningOperation } from './objects/ProvisioningOperation.js';
-export { SmDsEvent } from './objects/SmDsEvent.js';
+export { EsimConceptNode } from './objects/EsimConceptNode.js';
+export { EsimCrosswalkEdge } from './objects/EsimCrosswalkEdge.js';
+export { EsimReceipt } from './objects/EsimReceipt.js';
+export { EsimSchemeEntry } from './objects/EsimSchemeEntry.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
