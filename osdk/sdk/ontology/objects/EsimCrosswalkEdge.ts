@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EsimProfile } from './EsimProfile.js';
-import type { ProvisioningOperation } from './ProvisioningOperation.js';
-import type { SmDsEvent } from './SmDsEvent.js';
+import type { EsimConceptNode } from './EsimConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EuiccDevice {
+export namespace EsimCrosswalkEdge {
   export type PropertyKeys =
-    | 'activeProfileCount'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'deviceManufacturer'
-    | 'deviceModel'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'eid'
-    | 'eventId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operationId'
-    | 'registeredAt'
-    | 'registrationStatus'
-    | 'supportedProfiles'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly profiles: EsimProfile.ObjectSet;
-    readonly sourceEvent: $SingleLinkAccessor<SmDsEvent>;
-    readonly sourceOperation: $SingleLinkAccessor<ProvisioningOperation>;
+    readonly sourceConcept: $SingleLinkAccessor<EsimConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveProfileCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeProfileCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,33 +58,15 @@ export namespace EuiccDevice {
     /**
      *   property status: active
      *
-     *   display name: 'DeviceManufacturer'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly deviceManufacturer: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeviceModel'
-     */
-    readonly deviceModel: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Eid'
-     */
-    readonly eid: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EventId'
-     */
-    readonly eventId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,27 +82,33 @@ export namespace EuiccDevice {
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'MappingRelation'
      */
-    readonly operationId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupportedProfiles'
+     *   display name: 'TargetConceptCode'
      */
-    readonly supportedProfiles: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,35 +124,35 @@ export namespace EuiccDevice {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EuiccDevice, EuiccDevice.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<EsimCrosswalkEdge, EsimCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EuiccDevice.Props = keyof EuiccDevice.Props,
-  > = $Osdk.Instance<EuiccDevice, OPTIONS, K>;
+    K extends keyof EsimCrosswalkEdge.Props = keyof EsimCrosswalkEdge.Props,
+  > = $Osdk.Instance<EsimCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EuiccDevice.Props = keyof EuiccDevice.Props,
+    K extends keyof EsimCrosswalkEdge.Props = keyof EsimCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EuiccDevice extends $ObjectTypeDefinition {
+export interface EsimCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EuiccDevice';
-  primaryKeyApiName: 'eid';
+  apiName: 'EsimCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EuiccDevice.ObjectSet;
-    props: EuiccDevice.Props;
-    linksType: EuiccDevice.Links;
-    strictProps: EuiccDevice.StrictProps;
-    requiredProps: 'eid';
-    apiName: 'EuiccDevice';
-    description: 'An embedded Universal Integrated Circuit Card device capable of receiving and managing eSIM profiles.';
-    displayName: 'eUICC Device';
+    objectSet: EsimCrosswalkEdge.ObjectSet;
+    props: EsimCrosswalkEdge.Props;
+    linksType: EsimCrosswalkEdge.Links;
+    strictProps: EsimCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'EsimCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ESIM concepts to external registries.';
+    displayName: 'ESIM Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -171,26 +160,30 @@ export interface EuiccDevice extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      profiles: $ObjectMetadata.Link<EsimProfile, true>;
-      sourceEvent: $ObjectMetadata.Link<SmDsEvent, false>;
-      sourceOperation: $ObjectMetadata.Link<ProvisioningOperation, false>;
+      sourceConcept: $ObjectMetadata.Link<EsimConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'eid';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveProfileCount'
+       *   display name: 'CanonicalTargetId'
        */
-      activeProfileCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,33 +193,15 @@ export interface EuiccDevice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeviceManufacturer'
+       *   display name: 'CrosswalkEdgeId'
        */
-      deviceManufacturer: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeviceModel'
-       */
-      deviceModel: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Eid'
-       */
-      eid: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EventId'
-       */
-      eventId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -242,27 +217,33 @@ export interface EuiccDevice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'MappingRelation'
        */
-      operationId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupportedProfiles'
+       *   display name: 'TargetConceptCode'
        */
-      supportedProfiles: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -276,21 +257,21 @@ export interface EuiccDevice extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EuiccDevice';
+    rid: 'ri.EsimCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'eid';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EuiccDevice = {
+export const EsimCrosswalkEdge = {
   type: 'object',
-  apiName: 'EuiccDevice',
+  apiName: 'EsimCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'eid',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EuiccDevice',
+    rid: 'ri.EsimCrosswalkEdge',
   },
-} satisfies EuiccDevice & { internalDoNotUseMetadata: { rid: string } } as EuiccDevice;
+} satisfies EsimCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as EsimCrosswalkEdge;

@@ -8,11 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace downloadEsimProfile {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activationCode: {
-      displayName: 'ActivationCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -23,10 +29,10 @@ export namespace downloadEsimProfile {
       nullable: false;
       type: 'timestamp';
     };
-    downloadUrl: {
-      displayName: 'DownloadUrl';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     egressPermitted: {
@@ -34,12 +40,6 @@ export namespace downloadEsimProfile {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    eid: {
-      displayName: 'Eid';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,32 +53,32 @@ export namespace downloadEsimProfile {
       nullable: false;
       type: 'string';
     };
-    iccid: {
-      displayName: 'Iccid';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lifecycleState: {
-      displayName: 'LifecycleState';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    operationId: {
-      displayName: 'OperationId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    operatorName: {
-      displayName: 'OperatorName';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    profileId: {
-      displayName: 'ProfileId';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -98,32 +98,32 @@ export namespace downloadEsimProfile {
   };
 
   /**
-   * Initiate a profile download operation by validating ICCID check digit and SM-DP+ URL reachability.
+   * Record a verified crosswalk edge from ESIM.
    */
   export interface Params {
-    readonly activationCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly downloadUrl?: ActionParam.PrimitiveType<'string'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly eid?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly iccid: ActionParam.PrimitiveType<'string'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly lifecycleState: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly operationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly operatorName: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly profileId: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace downloadEsimProfile {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiate a profile download operation by validating ICCID check digit and SM-DP+ URL reachability.
+     * Record a verified crosswalk edge from ESIM.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: downloadEsimProfile.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<downloadEsimProfile.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Initiate a profile download operation by validating ICCID check digit and SM-DP+ URL reachability.
+ * Record a verified crosswalk edge from ESIM.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [activationCode]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [downloadUrl]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [eid]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} iccid
- * @param {ActionParam.PrimitiveType<"string">} lifecycleState
- * @param {ActionParam.PrimitiveType<"string">} [operationId]
- * @param {ActionParam.PrimitiveType<"string">} operatorName
- * @param {ActionParam.PrimitiveType<"string">} profileId
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface downloadEsimProfile extends ActionDefinition<downloadEsimProfile.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'downloadEsimProfile';
-    description: 'Initiate a profile download operation by validating ICCID check digit and SM-DP+ URL reachability.';
-    displayName: 'Download eSIM Profile';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ESIM.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      EsimProfile: {
+      EsimCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: downloadEsimProfile.ParamsDefinition;
-    rid: 'ri.action.download-esim-profile';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'download-esim-profile';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: downloadEsimProfile.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'downloadEsimProfile';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'download-esim-profile';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const downloadEsimProfile: downloadEsimProfile = {
-  apiName: 'downloadEsimProfile',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'download-esim-profile',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
